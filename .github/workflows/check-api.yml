@@ -1,0 +1,35 @@
+name: Check public wish API
+on: workflow_dispatch
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check anonymous access and Pages origin without posting a wish
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          const origin='https://1070124410.github.io'
+          const url='https://wish-river-2027.effervescentfancy2048.chatgpt.site/api/wishes'
+          for (const method of ['GET','POST']) {
+            const response=await fetch(url,{
+              method, headers:{Origin:origin,'Content-Type':'text/plain;charset=UTF-8'},
+              body:method==='GET'?undefined:JSON.stringify({text:''}),
+              redirect:'manual',signal:AbortSignal.timeout(20000)
+            })
+            const cors=response.headers.get('access-control-allow-origin')
+            console.log(method,response.status,'CORS',cors,'content-type',response.headers.get('content-type'))
+            assert.equal(response.status,method==='GET'?200:400)
+            assert.ok(cors===origin || cors==='*')
+            const data=await response.json()
+            if(method==='GET'){
+              assert.ok(Array.isArray(data.items))
+              assert.ok(data.items.every(w=>Object.keys(w).sort().join(',')==='id,name,text'))
+              console.log('Public list OK, no private fields')
+            }else {
+              assert.equal(typeof data.error,'string')
+              console.log('Empty post rejected')
+            }
+          }
+          NODE
