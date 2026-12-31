@@ -1,3 +1,3 @@
 module.exports = {
-  base: 'https://wish-river-2027.effervescentfancy2048.chatgpt.site'
+  base: 'https://newyearwishes-10m3w4qi.maozi.dev'
 };

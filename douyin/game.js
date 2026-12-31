@@ -2,6 +2,8 @@
 
 const createGame = require('./core.js');
 const cfg = require('./config.js');
+// Ephemeral rate-limit bucket only. Visitors at an event often share Wi-Fi.
+const client = Array.from({length:32},()=>Math.floor(Math.random()*16).toString(16)).join('');
 const canvas = tt.createCanvas();
 const device = tt.getSystemInfoSync();
 const width = device.windowWidth || device.screenWidth;
@@ -35,7 +37,7 @@ function request(method, body, done) {
   };
   if (body) {
     options.header = {'content-type':'application/json'};
-    options.data = body;
+    options.data = {...body,client};
   }
   tt.request(options);
 }

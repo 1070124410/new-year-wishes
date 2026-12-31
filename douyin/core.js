@@ -36,7 +36,7 @@ function createGame(c, io) {
     if (pending || sending) return;
     const rev = revision;
     pending = true;
-    pullAt = clock + 15;
+    pullAt = clock + 5;
     io.get((err, data) => {
       pending = false;
       if (revision !== rev) return;

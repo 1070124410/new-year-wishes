@@ -11,7 +11,7 @@ jobs:
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict'
           const origin='https://1070124410.github.io'
-          const url='https://wish-river-2027.effervescentfancy2048.chatgpt.site/api/wishes'
+          const url='https://newyearwishes-10m3w4qi.maozi.dev/api/wishes'
           for (const method of ['GET','POST']) {
             const response=await fetch(url,{
               method, headers:{Origin:origin,'Content-Type':'text/plain;charset=UTF-8'},

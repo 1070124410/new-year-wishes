@@ -170,7 +170,9 @@ test('game.js native adapter uses HTTPS, routes keyboard events, sends one POST 
   key.confirm({value:'去看星辰大海'});key.complete({value:'去看星辰大海'});
   tap(170,589);
   assert.deepEqual(calls.map(r=>r.method),['GET','POST']);
-  assert.deepEqual(calls[1].data,{name:'小诗',text:'去看星辰大海'});
+  const {client,...body}=calls[1].data;
+  assert.match(client,/^[a-f0-9]{32}$/);
+  assert.deepEqual(body,{name:'小诗',text:'去看星辰大海'});
   assert.ok(ctx.rendered.includes('小诗'));
 });
 
@@ -194,7 +196,9 @@ test('new live wishes come first, duplicate presets are omitted and incoming wis
   assert.ok(ctx.rendered.includes('一盏心愿'));
   tap('return');
   list=[{id:'b',text:'春天要见好朋友',name:'阿信'},initial];
-  advance(15500);
+  advance(4800);
+  assert.equal(state().total,1);
+  advance(700);
   assert.equal(wishes()[0],'wish:b');
   assert.equal(state().total,2);
 });
