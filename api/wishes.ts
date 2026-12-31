@@ -8,7 +8,7 @@ const digest = async (value:string) => {
   return Array.from(new Uint8Array(bytes), b=>b.toString(16).padStart(2,"0")).join("");
 };
 const urlOrContact = /https?:|www\.|(?:^|\s)[^\s]+@[^\s]+\.[a-z]+|(?:\d[\s.-]*){11}|(?:微信|加群|加我|vx)\s*[:：号]?\s*[a-z0-9_-]{4,}/iu;
-export async function handleWishes(request: Request, db: D1Database) {
+export async function handleWishes(request: Request, db: D1Database, limitBy:"ip"|"session"="ip") {
   const url = new URL(request.url);
   const origin=request.headers.get("origin");
   const base = {
@@ -70,9 +70,10 @@ export async function handleWishes(request: Request, db: D1Database) {
     const id=crypto.randomUUID();
     const key=crypto.randomUUID();
     const now=Date.now();
-    // Never store the address. Rotate the rate-limit fingerprint and clear expired ones.
-    const ip=request.headers.get("CF-Connecting-IP");
-    const throttle=ip?await digest(ip+"-"+Math.floor(now/3600000)):null;
+    // Visitors can share a venue's network. Only keep a rotating hash for throttling.
+    const session=typeof input.client==="string"&&/^[a-f0-9]{32}$/i.test(input.client)?input.client.toLowerCase():null;
+    const source=limitBy==="session"?session:request.headers.get("CF-Connecting-IP");
+    const throttle=source?await digest(source+"-"+Math.floor(now/3600000)):null;
     const args=[id,name,text,now,await digest(key),throttle,now-60000,throttle,now-12000,name,text,now-600000];
     const [,write]=await db.batch([
       db.prepare("UPDATE wishes SET throttle=NULL WHERE throttle IS NOT NULL AND created<?").bind(now-60000),
