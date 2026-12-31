@@ -31,7 +31,7 @@ export function flow(open, locked){
       el.innerHTML='<span class="paper">'+paper(i)+'<span class="words"><span class="wish"></span><span class="by"><span></span></span></span></span>'
       const item=data[i]
       el.querySelector('.wish').textContent=item.text
-      el.querySelector('.by span').textContent=item.name
+      el.querySelector('.by span').textContent=(item.device?'本机 · ':'')+item.name
       el.addEventListener('click',e=>{if(!e.detail||!dragged)open(item)})
       const shifts=[.05,-.34,.16,-.19,.13,-.32]
       const phase=col===center?.06:shifts[col%shifts.length]
