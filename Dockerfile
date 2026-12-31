@@ -4,5 +4,6 @@ WORKDIR /app
 COPY package.json ./
 COPY api/wishes.ts api/0000_needy_firebrand.sql ./api/
 COPY server/*.mjs ./server/
+COPY server/petal-post/ ./server/petal-post/
 EXPOSE 8080
 CMD ["node","server/index.mjs"]

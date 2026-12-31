@@ -2,9 +2,13 @@ import {createServer} from 'node:http'
 import {chownSync,mkdirSync} from 'node:fs'
 import {handleWishes} from '../api/wishes.ts'
 import {openWall} from './sqlite.mjs'
+import {petalPost} from './petal-post.mjs'
 
 async function dispatch(req,db){
   const url=new URL('http://wall.internal'+req.url)
+  if(url.pathname==='/petal-post'||url.pathname.startsWith('/petal-post/')){
+    return petalPost(req,url)
+  }
   if(req.method==='GET'&&url.pathname==='/healthz'){
     db.prepare('UPDATE wishes SET name=name WHERE 0').run()
     return Response.json({ok:true},{headers:{'Cache-Control':'no-store'}})

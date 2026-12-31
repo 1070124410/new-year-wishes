@@ -2,6 +2,9 @@
 !package.json
 !server/
 !server/*.mjs
+!server/petal-post/
+!server/petal-post/index.html
+!server/petal-post/*.webp
 !api/
 !api/wishes.ts
 !api/0000_needy_firebrand.sql

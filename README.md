@@ -20,6 +20,12 @@
 - `api/` 是服务端核心与建表定义，`server/` 是 Node HTTP 服务及 SQLite 适配。帽子云从公开 Git 的 main 分支按根目录 Dockerfile 构建，单实例监听 8080。将持久卷挂载到 `/data`，保留 `/data/wall/wishes.sqlite`。使用 `GET /healthz` 检查数据库。请勿将数据库放在仓库里。复制本项目时请换成自己的后端、网页来源和分享地址。
 - 夜景为本作品原创生成插画，标题使用马善政字体子集。字体和第三方库的许可见 [OFL](docs/OFL.txt) 和 [NOTICE](docs/NOTICE.txt)。
 
+## 共用 Web 应用
+
+[花语邮局](https://newyearwishes-10m3w4qi.maozi.dev/petal-post/) 通过同一实例的 `/petal-post/` 路径提供。信件与花束配置随链接的 URL 片段传递，不存入心愿墙数据库。收到二维码的人可以读信。保留这个应用、域名和路径，已发出的二维码才能继续使用。
+
+`server/petal-post/` 来自 [花语邮局发布版本 73b1a53](https://github.com/1070124410/petal-post/tree/73b1a53)，只包含 `index.html` 和带内容哈希的 WebP。以后更新时，同步目标版本的页面和配套图片，运行 `npm test`，再重新部署原 Web 应用。保留原有的 `/data` 持久卷和端口。
+
 ## 开发与验证
 
 推荐 Node.js 24。运行 `npm ci`、`npm run build` 和 `npm test`。在本机运行独立后端可用 `DATA_DIR="$(mktemp -d)" PORT=8789 node server/index.mjs`，另开终端执行 `LOCAL_API=http://127.0.0.1:8789 npm start`，打开 <http://127.0.0.1:4387/new-year-wishes/>。未指定 LOCAL_API 时页面会连接公开服务，请勿向公开墙发送测试内容。
