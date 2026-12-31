@@ -1,6 +1,6 @@
 # 2027 新年心愿墙
 
-[进入心愿墙](https://1070124410.github.io/new-year-wishes/) · [分享二维码](docs/invite.png)
+[进入心愿墙](https://1070124410.github.io/new-year-wishes/) · [分享二维码](docs/invite.png) · [保存邀请海报](docs/invitation.jpg)
 
 扫二维码进入同一面公开的墙，点「写下心愿」放飞天灯，点别人的灯看全文或分享那一盏灯。拖动可以翻看，底部可以暂停、调慢或加快。左上角「接星星」可滑动纸船接星，三颗连击会开出烟花。
 

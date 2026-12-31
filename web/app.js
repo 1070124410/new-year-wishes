@@ -60,7 +60,7 @@ sheet.oncancel=e=>{if(posting)e.preventDefault()}
 sheet.addEventListener('click',e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}})
 sheet.onclose=()=>{if(!sheet.open){panel.replaceChildren();render()}}
 function render(){
-  $('#count').textContent=online!==false?'点一盏天灯，读一个心愿':'离线赏灯 · 联网后可放飞心愿'
+  $('#count').textContent=online!==false?'点一盏天灯，读一个心愿':'离线赏灯 · 留言服务暂不可用'
   if(!sheet.open&&game.hidden)stream.display(latest.filter(visible))
 }
 async function request(path,body) {
@@ -105,7 +105,7 @@ function compose(){
     $('#left').textContent=n+' / 100'
     send.disabled=n>100||!text.value.trim()||length(name.value.trim())>12||posting
     const saved=local.set('draft',text.value)
-    if(online===false && text.value)$('#draftInfo').textContent=saved?'暂未联网，草稿已存在这台设备上。':'草稿未保存，请勿关闭页面。'
+    if(online===false && text.value)$('#draftInfo').textContent=saved?'草稿已存在这台设备上，尚未发送。':'草稿未保存，请勿关闭页面。'
   }
   text.oninput=count;name.oninput=count;count()
   $('form').onsubmit=async e=>{
@@ -193,7 +193,7 @@ function browse(mine=false,extra=[],cursor=nextPage,scroll=0){
 }
 async function share(item){
   const url=site+(item?'#wish='+encodeURIComponent(item.id):'')
-  show(heading('扫码分享',true)+'<p class="sub">'+(item?'扫码打开这盏灯，也写下你的心愿':'邀请朋友一起放飞新年心愿')+'</p><img id="qr" alt="新年心愿墙二维码"><p class="sub">长按图片保存二维码</p>'+action('copy','复制链接')+'<div class="center">'+action('save','保存二维码','link')+(navigator.share?action('native','分享给朋友','link'):'')+'</div>'+errorLine)
+  show(heading('扫码分享',true)+'<p class="sub">'+(item?'扫码打开这盏灯，也写下你的心愿':'邀请朋友一起放飞新年心愿')+'</p><img id="qr" alt="新年心愿墙二维码"><p class="sub">长按图片保存二维码</p>'+action('copy','复制链接')+'<div class="center">'+action('save','保存二维码','link')+(!item?action('poster','邀请海报','link'):'')+(navigator.share?action('native','分享给朋友','link'):'')+'</div>'+errorLine)
   const img=$('#qr')
   img.src=item?await QR.toDataURL(url,{margin:4,scale:12,errorCorrectionLevel:'Q',color:{dark:'#14214b'}}):'./invite.png'
   if(!img.isConnected)return
@@ -202,6 +202,15 @@ async function share(item){
     const b=e.currentTarget
     try{await navigator.clipboard.writeText(url);b.textContent='已复制'}
     catch{if(b.isConnected){const i=document.createElement('input');i.value=url;i.readOnly=true;$('.error').before(i);i.select();$('.error').textContent='长按复制上方链接'}}
+  }
+  if($('#poster'))$('#poster').onclick=()=>{
+    show(heading('邀请海报',true)+'<img id="posterImg" src="./invitation.jpg" alt="2027 新年心愿墙扫码邀请海报"><p class="sub">长按海报保存，发给朋友一起许愿</p>'+action('download','保存海报'))
+    $('#download').onclick=()=>{
+      const a=document.createElement('a')
+      a.href='./invitation.jpg'
+      a.download='2027新年心愿墙.jpg'
+      a.click()
+    }
   }
   if($('#native'))$('#native').onclick=()=>navigator.share({title:'新年心愿墙',url}).catch(()=>{})
 }

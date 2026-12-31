@@ -1,6 +1,6 @@
 import http from "node:http"
 import {readFile} from "node:fs/promises"
-const types={webp:'image/webp',html:'text/html; charset=utf-8',js:'text/javascript',css:'text/css',svg:'image/svg+xml',woff:'font/woff',png:'image/png'}
+const types={jpg:'image/jpeg',webp:'image/webp',html:'text/html; charset=utf-8',js:'text/javascript',css:'text/css',svg:'image/svg+xml',woff:'font/woff',png:'image/png'}
 const port=Number(process.env.PORT||4387)
 http.createServer(async (req,res)=>{
   const pathname=new URL(req.url,'http://localhost').pathname
