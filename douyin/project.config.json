@@ -1,0 +1,7 @@
+{
+  "appid": "",
+  "compileType": "game",
+  "projectname": "新年心愿墙",
+  "description": "写心愿、读灯笺，滑动灯笼接星星。",
+  "setting": {"es6": true, "minified": true, "urlCheck": true}
+}

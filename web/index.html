@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#122865">
+<title>2027 新年心愿墙</title>
+<meta name="description" content="放飞一盏天灯，和朋友一起写下新年的愿望。">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="./sky.webp">
+<link rel="preload" as="font" type="font/woff" crossorigin href="./ma.woff">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="wall">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="topbar">
+    <button id="play" class="glass"><i data-icon="star"></i><span>接星星</span></button>
+    <div class="right">
+      <button class="glass" id="browse" aria-label="全部心愿"><i data-icon="list"></i><span>全部心愿</span></button>
+      <button class="glass" id="share" aria-label="扫码分享"><i data-icon="qr"></i><span>扫码分享</span></button>
+    </div>
+  </div>
+  <header>
+    <div class="year"><b></b>2027<b></b></div>
+    <h1>新年心愿墙</h1>
+    <p id="count" role="status">点一盏天灯，读一个心愿</p>
+  </header>
+  <section id="sky" aria-label="飞舞的心愿天灯"></section>
+  <footer>
+    <div id="controls" class="glass">
+      <button id="pause" aria-label="暂停飘动" title="暂停飘动"><i data-icon="pause"></i></button>
+      <div id="speed" role="group" aria-label="飘动速度">
+        <button data-speed="0">慢</button><button data-speed="1" aria-pressed="true">中</button><button data-speed="2">快</button>
+      </div>
+    </div>
+    <button id="write" class="cta"><i data-icon="pen"></i>写下心愿</button>
+  </footer>
+</main>
+<div role="status" id="toast"></div>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <button id="close" class="close" aria-label="关闭"><i data-icon="close"></i></button>
+  <div id="panel"></div>
+</dialog>
+<div id="game" hidden></div>
+<noscript>请开启 JavaScript 来查看心愿墙。</noscript>
+<script type="module" src="./app.js"></script>
+</body></html>

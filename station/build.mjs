@@ -1,0 +1,17 @@
+import {execFileSync} from 'node:child_process';
+import {mkdirSync,existsSync,readFileSync,cpSync,writeFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+process.chdir(fileURLToPath(new URL('.',import.meta.url)));
+const ref='.local/ref', dir='.local/project';
+mkdirSync('.local',{recursive:true});
+if(!existsSync(ref)) execFileSync('douyin-interact-bridge-cli',['template',path.resolve(ref),'--name','新年心愿墙','--json'],{stdio:'inherit'});
+mkdirSync(dir,{recursive:true});
+for (const file of ['.dy','index.html','asset-scope.js','cloud-progress.js','pointer-coordinates.js','safe-layout.js','layer-cache.js','douyin-interact-bridge-sdk.js']) cpSync(ref+'/'+file,dir+'/'+file,{recursive:true});
+cpSync('src',dir,{recursive:true});
+writeFileSync(dir+'/wishes.js',readFileSync('../douyin/wishes.js','utf8').replace('module.exports =','export default'));
+const sky=['../web/sky.webp','../douyin/sky.jpg','../web/sky.jpg'].find(p=>existsSync(p));
+if(sky)execFileSync('magick',[sky,'-resize','1024x1024>','-quality','88',dir+'/sky.jpg']);
+writeFileSync(dir+'/background.js','export default '+(sky?'"sky.jpg"':'null')+';\n');
+writeFileSync('.local/textures.json',JSON.stringify(sky?[['sky.jpg','keep',0]]:[]));
+console.log('项目',path.resolve(dir),'背景',sky||'矢量');

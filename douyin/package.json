@@ -1,0 +1,9 @@
+{
+  "name": "new-year-wishes-douyin",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node dev/preview.js",
+    "test": "node --test dev/*.test.js"
+  }
+}

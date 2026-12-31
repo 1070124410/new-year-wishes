@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>新年心愿墙 · 抖音小游戏本地预览</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+*{box-sizing:border-box}
+body{margin:0;display:grid;place-content:center;min-height:100dvh;background:#100f25;font:16px system-ui;color:#311633}
+canvas{display:block;width:min(100vw,46.21dvh);height:auto;touch-action:none;}
+dialog{background:#fff3d7;border:0;border-radius:18px;width:min(340px,90vw)}
+dialog::backdrop{background:#100f25b8}
+textarea,button{font:inherit;border-radius:12px;padding:10px}
+textarea{resize:none;width:100%;margin:14px 0;line-height:1.5}
+button{background:#221a42;color:white;border:0;min-width:84px}
+form{text-align:center}
+</style>
+<canvas width="780" height="1688" aria-label="游戏"></canvas>
+<dialog>
+<form method="dialog">
+<label for="entry">输入内容</label>
+<textarea id="entry" rows="5"></textarea>
+<button value="cancel">取消</button> <button value="save">完成</button>
+</form>
+</dialog>
+<script>var module={exports:null};</script>
+<script src="wishes.js"></script>
+<script>const wishes=module.exports;function require(){return wishes;}</script>
+<script src="core.js"></script>
+<script>
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const modal=document.querySelector('dialog'),entry=document.querySelector('textarea');
+ctx.scale(2,2);
+async function query(data,done){
+  try {
+    const res=await fetch('/api/wishes',data?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)}:{});
+    const json=await res.json();done(res.ok?null:json.error,json);
+  }catch(_){done('请检查预览服务是否在运行');}
+}
+const io={
+  width:390,height:844,top:49,bottom:34,
+  get(done){query(null,done);},post:query,
+  write(key,value,limit,update){
+    modal.querySelector('label').textContent=key==='text'?'心愿':'昵称';
+    entry.maxLength=limit;entry.value=value;
+    modal.onclose=()=>{if(modal.returnValue==='save')update(entry.value);};
+    modal.returnValue='';modal.showModal();entry.focus();
+  },
+  share(say){say('本地预览没有抖音好友面板');},
+  getBest(){return localStorage.getItem('best');},
+  setBest(n){localStorage.setItem('best',String(n));}
+};
+new FontFace('MaShan','url(/ma.woff)').load().then(f=>{document.fonts.add(f);io.titleFont='MaShan';});
+const img=new Image();
+img.onload=()=>io.background=img;img.src='/sky.jpg';
+const game=module.exports(ctx,io);
+for(const kind of ['down','move','up','cancel']){
+  canvas.addEventListener('pointer'+kind,e=>{
+    if(kind==='cancel')return game.cancel(e.pointerId);
+    if(kind==='down')canvas.setPointerCapture(e.pointerId);
+    const r=canvas.getBoundingClientRect();
+    game[kind]((e.clientX-r.left)*390/r.width,(e.clientY-r.top)*844/r.height,e.pointerId);
+  });
+}
+document.onvisibilitychange=()=>document.hidden?game.hide():game.show();
+function draw(t){game.frame(t);requestAnimationFrame(draw);}
+requestAnimationFrame(draw);
+</script>
+</html>
